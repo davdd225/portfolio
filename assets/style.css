@@ -317,3 +317,16 @@ footer p{margin:4px 0}
   .lightbox .lb-prev{left:4px}
   .lightbox .lb-next{right:4px}
 }
+
+.crea-card .cover.landscape{aspect-ratio:16/9}
+.crea-thumbs a.wide{width:88px;height:50px}
+.crea-actions{padding:0 16px 16px}
+.crea-pdf-link{
+  display:inline-flex;align-items:center;
+  font-size:13px;font-weight:600;color:var(--green-d);
+  text-decoration:none;
+}
+.crea-pdf-link:hover{text-decoration:underline}
+#projets #campagnes-pdf{padding:12px 0 0}
+#campagnes-pdf .crea-grid{grid-template-columns:minmax(280px, 560px)}
+#campagnes-pdf[hidden]{display:none !important}

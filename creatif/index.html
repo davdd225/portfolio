@@ -39,7 +39,7 @@
     <section id="a-propos">
       <div class="wrap">
         <h2>À propos</h2>
-        <p class="lead">Ce portfolio rassemble des visuels que j’ai réellement produits : affiches et posts pour NEXT Vidange, kakémonos et campagnes pour Horizon O et LagentO, l’identité visuelle d’Ebène Voyage, un visuel pour Tickeo, un carrousel et un film pour NEXT, ainsi que des films pour DALAB SYSTÈME et DALAB Énergie.</p>
+        <p class="lead">Ce portfolio rassemble des visuels que j’ai réellement produits : affiches et posts pour NEXT Vidange, kakémonos, posts et une campagne PDF pour Horizon O et LagentO, l’identité visuelle d’Ebène Voyage, un visuel pour Tickeo, un carrousel et un film pour NEXT, ainsi que des films pour DALAB SYSTÈME et DALAB Énergie.</p>
       </div>
     </section>
 
@@ -53,6 +53,7 @@
           <button type="button" data-filter="social" aria-pressed="false">Réseaux sociaux</button>
           <button type="button" data-filter="identite" aria-pressed="false">Identité visuelle</button>
           <button type="button" data-filter="motion" aria-pressed="false">Motion design</button>
+          <button type="button" data-filter="pdf" aria-pressed="false">Campagnes PDF</button>
         </div>
 
         <div class="crea-grid">
@@ -341,11 +342,44 @@
 
         </div>
 
-        <!-- Placeholder: PDFs will be added later. Hidden on purpose. -->
-        <section id="campagnes-pdf" hidden>
+
+        <section id="campagnes-pdf">
           <h2>Campagnes PDF</h2>
-          <p>Les campagnes en PDF seront ajoutées prochainement.</p>
+          <div class="crea-grid">
+            <article class="crea-card" data-cats="pdf">
+              <a class="cover landscape" href="../assets/img/creatif/horizon-o-campagne-01.jpg" data-gallery="horizon-o-campagne" data-caption="Photo bureau, logo sur cartouche blanc">
+                <img src="../assets/img/creatif/horizon-o-campagne-01.jpg" alt="Campagne Horizon O, déclinaison photo bureau avec logo sur cartouche blanc" width="1400" height="788">
+                <span class="crea-badge">4 déclinaisons</span>
+              </a>
+              <div class="crea-body">
+                <div class="crea-meta">
+                  <span class="crea-client">Horizon O</span>
+                  <span class="crea-type">Campagne (PDF)</span>
+                </div>
+                <h3>Campagne Horizon O — Pitch vidéo investisseurs</h3>
+                <p>Quatre déclinaisons d’un visuel paysage (16:9) — deux photographies, logo sur cartouche blanc ou superposé — invitant les entrepreneurs entre 18 ans et plus à présenter leur projet innovant en vidéo à des investisseurs de haut niveau.</p>
+              </div>
+              <div class="crea-thumbs" aria-label="Déclinaisons">
+                <a class="wide" href="../assets/img/creatif/horizon-o-campagne-01.jpg" data-gallery="horizon-o-campagne" data-caption="Photo bureau, logo sur cartouche blanc" title="Déclinaison 1">
+                  <img src="../assets/img/creatif/horizon-o-campagne-01.jpg" alt="Déclinaison 1, photo bureau, logo sur cartouche blanc" width="1400" height="788">
+                </a>
+                <a class="wide" href="../assets/img/creatif/horizon-o-campagne-02.jpg" data-gallery="horizon-o-campagne" data-caption="Photo tablette, logo sur cartouche blanc" title="Déclinaison 2">
+                  <img src="../assets/img/creatif/horizon-o-campagne-02.jpg" alt="Déclinaison 2, photo tablette, logo sur cartouche blanc" width="1400" height="788">
+                </a>
+                <a class="wide" href="../assets/img/creatif/horizon-o-campagne-03.jpg" data-gallery="horizon-o-campagne" data-caption="Photo bureau, logo superposé" title="Déclinaison 3">
+                  <img src="../assets/img/creatif/horizon-o-campagne-03.jpg" alt="Déclinaison 3, photo bureau, logo superposé" width="1400" height="788">
+                </a>
+                <a class="wide" href="../assets/img/creatif/horizon-o-campagne-04.jpg" data-gallery="horizon-o-campagne" data-caption="Photo tablette, logo superposé" title="Déclinaison 4">
+                  <img src="../assets/img/creatif/horizon-o-campagne-04.jpg" alt="Déclinaison 4, photo tablette, logo superposé" width="1400" height="788">
+                </a>
+              </div>
+              <div class="crea-actions">
+                <a class="crea-pdf-link" href="../assets/pdf/horizon-o-campagne-pitch-investisseurs.pdf" target="_blank" rel="noopener">Voir le PDF</a>
+              </div>
+            </article>
+          </div>
         </section>
+
       </div>
     </section>
   </main>
@@ -379,6 +413,15 @@
           var cats = (card.getAttribute('data-cats') || '').split(/\s+/);
           card.hidden = cat !== 'all' && cats.indexOf(cat) === -1;
         });
+        var pdfSection = document.getElementById('campagnes-pdf');
+        if (pdfSection) {
+          pdfSection.hidden = !(cat === 'all' || cat === 'pdf');
+        }
+        var mainGrid = document.querySelector('#projets > .wrap > .crea-grid');
+        if (mainGrid) {
+          var anyVisible = Array.prototype.some.call(mainGrid.querySelectorAll('.crea-card'), function (c) { return !c.hidden; });
+          mainGrid.hidden = !anyVisible;
+        }
       });
     });
 
