@@ -179,65 +179,78 @@
     </div>
   </section>
 
-  <section>
+  <section id="apps-privees">
     <div class="wrap">
       <h2>Applications métier (accès privé)</h2>
       <div class="notice">
         <p>Ces applications ont été développées pour une entreprise cliente et sont protégées par authentification. Pour des raisons de confidentialité, je ne peux pas en donner l'accès ; les captures présentées ont été anonymisées. Démonstration possible en entretien.</p>
       </div>
       <div class="private-grid">
-        <article class="ph-card">
-          <div class="ph-shot">Capture à venir</div>
+        <article class="card private-card">
+          <a class="shot lightbox-open" href="assets/img/app-entrees-sorties.jpg">
+            <picture>
+              <source type="image/webp" srcset="assets/img/app-entrees-sorties.webp">
+              <img src="assets/img/app-entrees-sorties.jpg" alt="Tableau de bord Entrées et Sorties d’un garage, captures anonymisées">
+            </picture>
+          </a>
           <div class="body">
-            <h3>rdv.next.ci</h3>
-            <p>Prise de rendez-vous — espace protégé.</p>
+            <h3>Entrées &amp; Sorties</h3>
+            <p>Tableau de bord garage : suivi des entrées et sorties de véhicules, du stock et de la durée de séjour, avec courbes d’activité, jours les plus chargés et historiques récents. Les données sont alimentées par Google Sheets.</p>
           </div>
         </article>
-        <article class="ph-card">
-          <div class="ph-shot">Capture à venir</div>
+        <article class="card private-card">
+          <a class="shot lightbox-open" href="assets/img/app-facturation.jpg">
+            <picture>
+              <source type="image/webp" srcset="assets/img/app-facturation.webp">
+              <img src="assets/img/app-facturation.jpg" alt="Vue d’ensemble de l’application de facturation, e-mail masqué">
+            </picture>
+          </a>
           <div class="body">
-            <h3>garage.next.ci</h3>
-            <p>Gestion de garage.</p>
+            <h3>Facturation</h3>
+            <p>Application de facturation : vue d’ensemble (encaissé, en attente, facturé, clients actifs), documents, catalogue, rapports de ventes et de stock, et comptes.</p>
           </div>
         </article>
-        <article class="ph-card">
-          <div class="ph-shot">Capture à venir</div>
+        <article class="card private-card">
+          <a class="shot lightbox-open" href="assets/img/app-espace-client-vidange.jpg">
+            <picture>
+              <source type="image/webp" srcset="assets/img/app-espace-client-vidange.webp">
+              <img src="assets/img/app-espace-client-vidange.jpg" alt="Espace client de réservation de vidange, choix du site et tarifs">
+            </picture>
+          </a>
           <div class="body">
-            <h3>facturation.next.ci</h3>
-            <p>Facturation.</p>
+            <h3>Espace client — réservation de vidange</h3>
+            <p>Espace client pour choisir un site de vidange, consulter l’itinéraire, réserver un créneau et voir les tarifs selon la cylindrée et le carburant.</p>
           </div>
         </article>
-        <article class="ph-card">
-          <div class="ph-shot">Capture à venir</div>
+        <article class="card private-card">
+          <a class="shot lightbox-open phone" href="assets/img/app-mobile-vidange.jpg">
+            <picture>
+              <source type="image/webp" srcset="assets/img/app-mobile-vidange.webp">
+              <img src="assets/img/app-mobile-vidange.jpg" alt="Application mobile Dashboard Vidange, suivi du kilométrage">
+            </picture>
+          </a>
           <div class="body">
-            <h3>control-garage.next.ci</h3>
-            <p>Contrôle de garage.</p>
+            <h3>Dashboard Vidange (application mobile)</h3>
+            <p>Application mobile de suivi par véhicule : kilométrage actuel, prochaine vidange, kilomètres restants, statut d’entretien et conseils.</p>
           </div>
         </article>
-        <article class="ph-card">
-          <div class="ph-shot">Capture à venir</div>
+        <article class="card private-card">
+          <a class="shot lightbox-open" href="assets/img/app-pointage-qr.jpg">
+            <picture>
+              <source type="image/webp" srcset="assets/img/app-pointage-qr.webp">
+              <img src="assets/img/app-pointage-qr.jpg" alt="Administration du pointage par QR code, code et compte masqués">
+            </picture>
+          </a>
           <div class="body">
-            <h3>appli.next.ci</h3>
-            <p>Application métier principale (Laravel).</p>
-          </div>
-        </article>
-        <article class="ph-card">
-          <div class="ph-shot">Capture à venir</div>
-          <div class="body">
-            <h3>api-sheet.next.ci</h3>
-            <p>API liée à Google Sheets.</p>
-          </div>
-        </article>
-        <article class="ph-card">
-          <div class="ph-shot">Capture à venir</div>
-          <div class="body">
-            <h3>api-passport.next.ci</h3>
-            <p>API de Next Passeport.</p>
+            <h3>Présence — pointage QR</h3>
+            <p>Administration du pointage : QR code de présence, historique, présences, absences, archives, paramètres de diffusion et flux en direct.</p>
           </div>
         </article>
       </div>
+      <p class="other-apps">D’autres applications métier peuvent être présentées en démonstration lors d’un entretien.</p>
     </div>
   </section>
+
 
   <section>
     <div class="wrap">
@@ -276,5 +289,38 @@
     <p><a href="tel:+2250768356585">+225 07 68 35 65 85</a> · <a href="mailto:agouassi7@gmail.com">agouassi7@gmail.com</a></p>
   </div>
 </footer>
+
+<div id="lightbox" class="lightbox" hidden>
+  <button type="button" class="lb-close" aria-label="Fermer">&times;</button>
+  <img alt="">
+</div>
+<script>
+(function () {
+  var lb = document.getElementById("lightbox");
+  var img = lb.querySelector("img");
+  function close() {
+    lb.classList.remove("open");
+    lb.hidden = true;
+    img.removeAttribute("src");
+  }
+  document.querySelectorAll("a.lightbox-open").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      img.src = a.href;
+      var inner = a.querySelector("img");
+      img.alt = inner ? inner.alt : "";
+      lb.hidden = false;
+      lb.classList.add("open");
+    });
+  });
+  lb.addEventListener("click", function (e) {
+    if (e.target === lb || e.target.classList.contains("lb-close")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") close();
+  });
+})();
+</script>
+
 </body>
 </html>
