@@ -212,3 +212,108 @@ footer p{margin:4px 0}
   font-size:24px;line-height:1;cursor:pointer;
   font-family:'Poppins',sans-serif;
 }
+
+/* Lightbox navigation (creative galleries; hidden unless .has-nav) */
+.lightbox .lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border-radius:50%;border:0;
+  background:#fff;color:#0B1220;cursor:pointer;
+  font-size:26px;line-height:1;font-family:'Poppins',sans-serif;
+  z-index:2;box-shadow:0 4px 16px rgba(0,0,0,.25);
+}
+.lightbox .lb-prev{left:10px}
+.lightbox .lb-next{right:10px}
+.lightbox:not(.has-nav) .lb-nav{display:none}
+.lightbox .lb-cap{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  color:#fff;font-size:13px;font-weight:500;
+  background:rgba(11,18,32,.72);
+  padding:6px 14px;border-radius:999px;
+  max-width:min(90vw,720px);text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.lightbox .lb-cap:empty{display:none}
+.lightbox img.portrait{
+  max-width:min(900px,96vw);
+  max-height:92vh;
+}
+
+/* Creative portfolio */
+.crea-filters{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin:0 0 22px;
+}
+.crea-filters button{
+  font-family:inherit;
+  padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line);
+  background:#fff;color:var(--ink);
+  font-size:13px;font-weight:500;cursor:pointer;
+}
+.crea-filters button:hover{background:var(--soft)}
+.crea-filters button[aria-pressed="true"]{
+  background:var(--green-s);border-color:transparent;color:var(--green-d);font-weight:600;
+}
+.crea-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:20px;
+}
+.crea-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+}
+.crea-card[hidden]{display:none !important}
+.crea-card .cover{
+  display:block;aspect-ratio:4/5;overflow:hidden;background:var(--soft);
+  cursor:zoom-in;text-decoration:none;position:relative;
+}
+.crea-card .cover.logo{aspect-ratio:16/11;background:#f6f5f2;cursor:zoom-in}
+.crea-card .cover.square{aspect-ratio:1/1}
+.crea-card .cover.wide{aspect-ratio:16/10}
+.crea-card .cover.film{
+  aspect-ratio:9/16;max-height:460px;margin:0 auto;width:100%;
+  background:#111;cursor:default;max-width:260px;
+}
+.crea-card .cover picture,.crea-card .cover img{
+  width:100%;height:100%;display:block;
+}
+.crea-card .cover img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;
+}
+.crea-card .cover.logo img{object-fit:contain;object-position:center;padding:18px 20px}
+.crea-card .cover.film video{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.crea-badge{
+  position:absolute;left:10px;bottom:10px;
+  background:rgba(11,18,32,.82);color:#fff;
+  font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;
+  pointer-events:none;
+}
+.crea-body{padding:14px 16px 12px}
+.crea-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 0 6px;align-items:center}
+.crea-client{font-size:11px;font-weight:600;color:var(--green-d);letter-spacing:.04em;text-transform:uppercase}
+.crea-type{font-size:12px;color:var(--muted)}
+.crea-card h3{font-size:17px;margin:0 0 6px;letter-spacing:-.02em}
+.crea-card .crea-body p{font-size:14px;color:var(--muted);margin:0;line-height:1.5}
+.crea-thumbs{display:flex;gap:6px;padding:0 16px 14px;flex-wrap:wrap}
+.crea-thumbs a{
+  width:52px;height:52px;padding:0;border:2px solid var(--line);border-radius:8px;
+  overflow:hidden;background:#fff;flex:0 0 auto;
+}
+.crea-thumbs a:hover{border-color:var(--green);text-decoration:none}
+.crea-thumbs img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+
+@media (max-width:640px){
+  .crea-filters{
+    flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    padding-bottom:6px;scrollbar-width:thin;
+  }
+  .crea-filters button{white-space:nowrap;flex:0 0 auto}
+  .crea-grid{grid-template-columns:1fr}
+  .lightbox .lb-nav{width:38px;height:38px;font-size:22px}
+  .lightbox .lb-prev{left:4px}
+  .lightbox .lb-next{right:4px}
+}
